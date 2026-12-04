@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Black–Scholes vs Monte Carlo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Black–Scholes vs Monte Carlo</h1>
+    <p>A European option priced two ways: the closed form, and the average discounted payoff over simulated geometric Brownian motion paths. Watch the simulation converge on the formula.</p>
+  </header>
+
+  <aside class="panel controls" aria-label="Parameters">
+    <div class="seg" role="group" aria-label="Option type">
+      <button data-type="call" class="on">Call</button><button data-type="put">Put</button>
+    </div>
+    <label><span>Spot S₀</span><output data-o="S"></output><input type="range" data-k="S" min="50" max="200" step="1" value="100"></label>
+    <label><span>Strike K</span><output data-o="K"></output><input type="range" data-k="K" min="50" max="200" step="1" value="100"></label>
+    <label><span>Rate r</span><output data-o="r"></output><input type="range" data-k="r" min="0" max="0.15" step="0.0025" value="0.05"></label>
+    <label><span>Volatility σ</span><output data-o="sigma"></output><input type="range" data-k="sigma" min="0.05" max="0.8" step="0.01" value="0.2"></label>
+    <label><span>Maturity T (years)</span><output data-o="T"></output><input type="range" data-k="T" min="0.1" max="3" step="0.05" value="1"></label>
+    <hr />
+    <label class="check"><input type="checkbox" id="anti" checked><span>Antithetic pairs <small>average Z and −Z</small></span></label>
+    <label class="check"><input type="checkbox" id="cv"><span>Control variate <small>use S<sub>T</sub>, whose mean is known</small></span></label>
+    <label><span>Display paths</span><output data-o="paths"></output><input type="range" data-k="paths" min="50" max="1000" step="50" value="300"></label>
+    <label class="num"><span>Seed</span><input type="number" id="seed" value="7" min="1" step="1"></label>
+    <div class="btns">
+      <button id="run" class="primary">Pause</button>
+      <button id="restart">Restart</button>
+      <button id="replay">Replay paths</button>
+    </div>
+    <div class="presets"><span>Presets</span>
+      <button data-p="atm">At the money</button><button data-p="otm">Deep out of the money</button><button data-p="vol">High-vol put</button>
+    </div>
+  </aside>
+
+  <main>
+    <section class="panel readouts" aria-live="off">
+      <div><h3>Black–Scholes</h3><p class="big gold" id="bsPrice">–</p><p class="sub">closed form</p></div>
+      <div><h3>Monte Carlo</h3><p class="big cyan" id="mcPrice">–</p><p class="sub" id="mcCi">–</p></div>
+      <div><h3>Error</h3><p class="big" id="mcErr">–</p><p class="sub" id="mcErrSub">–</p></div>
+      <div><h3>Paths</h3><p class="big" id="mcN">0</p><p class="sub" id="mcVr">&nbsp;</p></div>
+    </section>
+    <section class="panel plot-card"><h2>Simulated paths <small>x: years · y: price · risk-neutral geometric Brownian motion</small></h2><div class="plot tall" id="pPaths"></div></section>
+    <div class="row">
+      <section class="panel plot-card"><h2>Terminal price <small>histogram of S<sub>T</sub> against the exact lognormal density</small></h2><div class="plot" id="pHist"></div></section>
+      <section class="panel plot-card"><h2>Error vs paths <small>x: paths (log) · y: |MC − BS| (log) · falls as 1/√N</small></h2><div class="plot" id="pConv"></div></section>
+    </div>
+    <p class="note" id="msg"></p>
+  </main>
+</div>
+<script src="src/pricing.js"></script>
+<script src="src/gfx.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>

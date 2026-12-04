@@ -12,6 +12,11 @@ This repository is a personal collection of simulation experiments — from phys
   Adjustable rows (8–16), risk profile, auto-bet, trails, heatmap, and
   a 10k-sample stress test.
 
+-  **Black–Scholes vs Monte Carlo** – a European option priced by the closed form and by simulated
+  GBM paths, with a WebGL view of the paths, the terminal distribution and the 1/√N convergence of the
+  error, plus antithetic and control-variate variance reduction. Open `blackscholes/index.html`;
+  `node blackscholes/test.js` checks the numbers against the formula.
+
 - More to come: fluid dynamics, cellular automata, particle systems...
 
 ###  Tools & Languages
